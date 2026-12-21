@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120d0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Moroccan Rhythms – learn Gnawa, Chaabi and Dakka on the drum kit</title>
+<meta name="description" content="Learn Moroccan grooves on the drum kit: Gnawa, Chaabi, Reggada, Aissawa and Dakka Marrakchia. Hear them, see them on a grid, slow them down and play along.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>">
+<style>
+:root{--bg:#120d0a;--card:#1d1612;--line:#33281f;--txt:#f7efe6;--mut:#a8988a;--acc:#e8a33d;--red:#c8323c;--grn:#1f8a5b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom));background-image:radial-gradient(circle at 50% -10%,rgba(232,163,61,.18),transparent 55%)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px}
+header h1{font-size:20px;margin:0;font-weight:800;line-height:1.1}
+header h1 span{color:var(--acc)}
+header h1 small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+header select{margin-inline-start:auto}
+select,button{font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+button{cursor:pointer}
+button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.small{color:var(--mut);font-size:13px}
+h2{font-size:16px;margin:2px 0 8px}
+/* rhythm picker */
+#list{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+#list::-webkit-scrollbar{display:none}
+.rc{flex:none;scroll-snap-align:start;width:132px;text-align:start;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.rc b{display:block;font-size:15px;line-height:1.2;margin:4px 0 2px}
+.rc i{font-style:normal;font-size:12px;color:var(--mut)}
+.rc .em{font-size:24px}
+.rc.on{border-color:var(--acc);background:#2b1f14;box-shadow:0 0 0 2px rgba(232,163,61,.35)}
+.lv{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;margin-top:4px}
+.lv1{background:#1f8a5b33;color:#4fd49a}.lv2{background:#e8a33d33;color:#f2c06e}.lv3{background:#c8323c33;color:#ff7a83}
+/* info */
+#info h2{font-size:22px;margin:0}
+#info .meta{color:var(--acc);font-weight:700;font-size:13px;margin:2px 0 8px}
+#info p{margin:6px 0}
+#info .tip{background:rgba(232,163,61,.1);border-inline-start:3px solid var(--acc);padding:8px 10px;border-radius:6px;font-size:14px}
+/* stage */
+#stage{position:relative;border-radius:18px;padding:14px;text-align:center;background:linear-gradient(135deg,#7a1f24,#3b1412);overflow:hidden}
+#stage .top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;opacity:.9}
+.beats{display:flex;justify-content:center;gap:10px;margin:16px 0 12px;direction:ltr;flex-wrap:wrap}
+.beats b{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .07s}
+.beats b.on{background:#fff;color:#000;transform:scale(1.25)}
+.beats b.one{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+#bpmbig{font-size:44px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+#bpmbig small{font-size:14px;font-weight:700;opacity:.8}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000;font-size:130px;font-weight:900}
+#count.show{display:flex}
+.trans{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px;direction:ltr}
+.trans button{font-size:24px;min-width:56px;height:56px;border-radius:50%;font-weight:800}
+#play{min-width:80px!important;height:80px!important;font-size:34px!important;background:var(--acc)!important;color:#1a0f05!important;border:0!important}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.chip{padding:8px 12px;border-radius:30px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.chip.on{background:var(--acc);color:#1a0f05;border-color:var(--acc);font-weight:700}
+/* grid */
+#gridwrap{direction:ltr;overflow-x:auto}
+#grid{display:grid;gap:3px;align-items:center;min-width:300px}
+.lab{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px 0 0;cursor:pointer;line-height:1.1}
+.lab.mute{opacity:.35;text-decoration:line-through}
+.cnt{font-size:11px;text-align:center;color:var(--mut);font-weight:700}
+.cnt.gs{color:var(--txt)}
+.c{aspect-ratio:1/1.15;border-radius:5px;background:#2a211a;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:rgba(0,0,0,.55);min-width:14px}
+.c.gs{margin-left:4px}
+.c.v1{opacity:.45}
+.c.v3{box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.c.ph{outline:2px solid #fff;outline-offset:0}
+.cnt.ph{color:var(--acc)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);vertical-align:-2px;margin-inline-end:4px}
+.help li{margin:4px 0;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;margin:18px 0}
+</style>
+</head>
+<body>
+<header><h1>🥁 Moroccan <span>Rhythms</span><small>إيقاعات مغربية</small></h1>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="ary">الدارجة</option><option value="es">Español</option><option value="pl">Polski</option></select></header>
+<main>
+<div class="small" data-t="choose" style="margin:4px 4px 6px;font-weight:700"></div>
+<div id="list"></div>
+
+<section class="card" id="info"><h2 id="rname"></h2><div class="meta" id="rmeta"></div><p id="rdesc"></p><div class="tip" id="rtip"></div></section>
+
+<section id="stage">
+  <div class="top"><span id="loopn"></span><span id="sig"></span></div>
+  <div class="beats" id="beats"></div>
+  <div id="bpmbig">90 <small>BPM</small></div>
+  <div class="trans">
+    <button id="minus" aria-label="slower">−</button>
+    <button id="play" aria-label="play">▶</button>
+    <button id="plus" aria-label="faster">+</button>
+  </div>
+  <div id="count"></div>
+</section>
+
+<section class="card">
+  <h2 data-t="tempo"></h2>
+  <input type="range" id="bpm" min="40" max="220" step="1" dir="ltr">
+  <div class="row" id="pcts"></div>
+  <div class="row">
+    <button class="chip" id="oClick" data-t="click"></button>
+    <button class="chip" id="oCount" data-t="countin"></button>
+    <button class="chip" id="oFill" data-t="fill"></button>
+    <button class="chip" id="oYou" data-t="you"></button>
+    <button class="chip" id="oUp" data-t="up"></button>
+  </div>
+  <div class="small" id="upInfo"></div>
+</section>
+
+<section class="card">
+  <h2 data-t="grid"></h2>
+  <div id="gridwrap"><div id="grid"></div></div>
+  <div class="legend"><span><i></i><span data-t="lNorm"></span></span><span><i style="box-shadow:inset 0 0 0 2px #fff"></i><span data-t="lLoud"></span></span><span><i style="opacity:.45"></i><span data-t="lSoft"></span></span></div>
+  <p class="small" data-t="editHelp"></p>
+  <button id="reset" data-t="reset"></button>
+</section>
+
+<section class="card help"><h2 data-t="howT"></h2><ol id="howL"></ol>
+<p class="small" data-t="note"></p></section>
+<footer>Moroccan Rhythms · <span data-t="offline"></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- instruments ---------- */
+const INST={
+ kick:{c:'#e8a33d'},snare:{c:'#f2e4c9'},hat:{c:'#7fc6d9'},tomH:{c:'#c98bff'},tomL:{c:'#8a5cff'},
+ clap:{c:'#ff8f6b'},qraqeb:{c:'#9fd36b'},naqus:{c:'#5fd0b0'},tarija:{c:'#ff5d73'}};
+/* pattern strings: . = nothing, x = hit, X = loud, o = soft, O = open hi-hat */
+const R=[
+ {id:'b68',em:'🎓',lv:1,sig:'6/8',sub:3,bpm:70,groups:[3,3,3,3],count:'123456123456',
+  p:{hat:'Xxxxxx'+'Xxxxxx',kick:'X.....X.....',snare:'...X.....X..'}},
+ {id:'chaabi',em:'💃',lv:1,sig:'6/8',sub:3,bpm:120,groups:[3,3,3,3],count:'123456123456',
+  p:{hat:'x.xx.xx.xx.x',kick:'X....xX....x',snare:'...X.....X..',clap:'..x..x..x..x',tarija:'X.xX.xX.xX.x'}},
+ {id:'chaabi4',em:'🎉',lv:2,sig:'2/4',sub:4,bpm:110,groups:[4,4,4,4],count:'1e&a2e&a1e&a2e&a',
+  p:{hat:'x.x.x.x.x.x.x.x.',kick:'X.....x.X.....x.',snare:'....X..o....X...',tarija:'X..xX.x.X..xX.xx',clap:'....x.......x...'}},
+ {id:'reggada',em:'🏹',lv:2,sig:'6/8',sub:3,bpm:125,groups:[3,3,3,3],count:'123456123456',
+  p:{hat:'x..x..x..x..',kick:'X..x..X..x..',tomL:'..x..X..x..X',snare:'...x.....X..',clap:'.....x.....x'}},
+ {id:'gnawa',em:'🪘',lv:2,sig:'6/8',sub:3,bpm:85,groups:[3,3,3,3],count:'123456123456',
+  p:{qraqeb:'X.xX.xX.xX.x',hat:'o..o..o..o..',kick:'X..x....x...',snare:'......X.....',clap:'...x.....x..'}},
+ {id:'jedba',em:'🔥',lv:3,sig:'6/8',sub:3,bpm:140,groups:[3,3,3,3],count:'123456123456',
+  p:{qraqeb:'X.xX.xX.xX.x',hat:'x..x..x..x..',kick:'X..x..X..x..',snare:'...X.....X..',tomL:'.....o.....x'}},
+ {id:'aissawa',em:'🌀',lv:2,sig:'6/8',sub:3,bpm:100,groups:[3,3,3,3],count:'123456123456',
+  p:{hat:'x.xx.xx.xx.x',kick:'X.....X..x..',tomL:'...x.....x..',tomH:'..o..x..o...',snare:'.....X.....X',tarija:'X.xX.xX.xX.x'}},
+ {id:'dakka',em:'🌴',lv:3,sig:'5/8 (2+3)',sub:2,bpm:85,groups:[2,3,2,3],count:'1212312123',
+  p:{naqus:'XxXxxXxXxx',kick:'X....X....',snare:'..X....X..',clap:'X.X..X.X..',tomL:'....x....x'}}
+];
+/* ---------- texts ---------- */
+const I18N={
+en:{choose:'Choose a rhythm',tempo:'Tempo',click:'🔔 Click',countin:'1‑2‑3‑4 Count-in',fill:'🥁 Fill every 4 loops',you:'🙌 You play (kit muted)',up:'🚀 Speed up',
+ upInfo:'Speed up: +3 BPM every 2 loops, up to {m}.',grid:'The groove (read left to right)',lNorm:'hit',lLoud:'loud',lSoft:'soft',
+ editHelp:'Tap a square to change it (empty → hit → loud → soft). Tap an instrument name to mute it. Your changes are saved on this phone.',reset:'↺ Reset this groove',
+ loop:'Loop {n}',lv:['','Easy','Medium','Hard'],
+ howT:'How to practise',how:['Pick a rhythm and press ▶. Listen to it 2 or 3 times first.','Start slow (50% or 75%). Read the grid: each column is one count, the big gaps show the beats.','Turn on “You play”: the drum kit goes quiet and only the Moroccan percussion plays. Now you play the kit part.','When it feels easy, go to 100%, then use “Speed up”.'],
+ note:'These are drum‑kit versions of the traditional rhythms, made simple to learn. Every region and every band plays them a bit differently: change the squares to make your own.',offline:'Works offline · no sign‑up',
+ inst:{kick:'Kick',snare:'Snare',hat:'Hi‑hat',tomH:'High tom',tomL:'Floor tom',clap:'Claps',qraqeb:'Qraqeb',naqus:'Naqus',tarija:'Taarija'},
+ r:{b68:['6/8 basics','Start here. Most Moroccan grooves are in 6/8: count 1‑2‑3 4‑5‑6. Kick on 1, snare on 4.','Say “ONE two three FOUR five six” out loud while you play.'],
+  chaabi:['Chaabi 6/8','The wedding and party groove. Fast 6/8 with claps on 3 and 6, the taarija playing long‑short, and a kick pick‑up into the 1.','Keep the hi‑hat light. The claps and the taarija carry the dance.'],
+  chaabi4:['Chaabi 2/4','The straight, fast version used by many modern chaabi and wedding bands.','Lock your kick with the bass player and keep the snare ghost note soft.'],
+  reggada:['Reggada','From the East (Oujda, Berkane). Heavy floor tom and strong shoulders, played loud.','Hit the floor tom hard on 6: it is the “gun shot” of the baroud dance.'],
+  gnawa:['Gnawa','Slow Gnawa groove. The qraqeb (iron castanets) play long‑short, long‑short, with a half‑time backbeat.','Don’t play straight triplets: lean on the long note, like the qraqeb do.'],
+  jedba:['Gnawa jedba (fast)','The trance part of a lila: the same feel, faster and harder.','Use “Speed up” to grow from 100 to 160 BPM without losing the swing.'],
+  aissawa:['Aissawa','Sufi brotherhood rhythm from Meknes. Rolling 6/8 with toms that slowly builds up.','Play the toms with your wrists, not your arms, so you can go for a long time.'],
+  dakka:['Dakka Marrakchia','From Marrakech. Counted in 5 (1‑2, 1‑2‑3). It starts slow and speeds up to a big finish.','Turn on “Speed up”: that is how dakka is played.']}},
+fr:{choose:'Choisis un rythme',tempo:'Tempo',click:'🔔 Clic',countin:'Décompte 1‑2‑3‑4',fill:'🥁 Break toutes les 4 boucles',you:'🙌 À toi (batterie coupée)',up:'🚀 Accélérer',
+ upInfo:'Accélérer : +3 BPM toutes les 2 boucles, jusqu’à {m}.',grid:'Le groove (se lit de gauche à droite)',lNorm:'coup',lLoud:'fort',lSoft:'doux',
+ editHelp:'Touche une case pour la changer (vide → coup → fort → doux). Touche le nom d’un instrument pour le couper. Tes changements restent sur ce téléphone.',reset:'↺ Remettre ce groove',
+ loop:'Boucle {n}',lv:['','Facile','Moyen','Difficile'],
+ howT:'Comment travailler',how:['Choisis un rythme et appuie sur ▶. Écoute‑le 2 ou 3 fois d’abord.','Commence lentement (50 % ou 75 %). Lis la grille : chaque colonne est un compte, les grands espaces montrent les temps.','Active « À toi » : la batterie se tait, seules les percussions marocaines jouent. C’est toi qui joues la batterie.','Quand c’est facile, passe à 100 %, puis utilise « Accélérer ».'],
+ note:'Ce sont des versions batterie des rythmes traditionnels, simplifiées pour apprendre. Chaque région et chaque groupe les joue un peu différemment : change les cases pour faire ta version.',offline:'Marche hors ligne · sans inscription',
+ inst:{kick:'Grosse caisse',snare:'Caisse claire',hat:'Charleston',tomH:'Tom aigu',tomL:'Tom basse',clap:'Mains',qraqeb:'Qraqeb',naqus:'Naqous',tarija:'Taarija'},
+ r:{b68:['Bases du 6/8','Commence ici. La plupart des grooves marocains sont en 6/8 : compte 1‑2‑3 4‑5‑6. Grosse caisse sur 1, caisse claire sur 4.','Dis « UN deux trois QUATRE cinq six » à voix haute en jouant.'],
+  chaabi:['Chaâbi 6/8','Le groove des mariages et des fêtes. 6/8 rapide, mains sur 3 et 6, taarija en long‑court, et une grosse caisse qui relance le 1.','Garde le charleston léger. Les mains et la taarija portent la danse.'],
+  chaabi4:['Chaâbi 2/4','La version droite et rapide de beaucoup de groupes chaâbi modernes et de mariage.','Cale ta grosse caisse sur le bassiste et garde la note fantôme douce.'],
+  reggada:['Reggada','De l’Oriental (Oujda, Berkane). Tom basse lourd, épaules fortes, joué fort.','Frappe fort le tom basse sur 6 : c’est le « coup de fusil » de la danse du baroud.'],
+  gnawa:['Gnaoua','Groove gnaoua lent. Les qraqeb (crotales en fer) jouent long‑court, long‑court, avec un backbeat en demi‑temps.','Ne joue pas des triolets droits : appuie sur la note longue, comme les qraqeb.'],
+  jedba:['Gnaoua jedba (rapide)','La partie transe d’une lila : même feeling, plus vite et plus fort.','Utilise « Accélérer » pour monter de 100 à 160 BPM sans perdre le swing.'],
+  aissawa:['Aïssawa','Rythme de la confrérie soufie de Meknès. 6/8 roulant avec des toms qui monte doucement.','Joue les toms avec les poignets, pas les bras, pour tenir longtemps.'],
+  dakka:['Dakka marrakchia','De Marrakech. Compté en 5 (1‑2, 1‑2‑3). Ça commence lentement et accélère jusqu’à un grand final.','Active « Accélérer » : c’est comme ça qu’on joue la dakka.']}},
+ary:{choose:'ختار شي إيقاع',tempo:'السرعة',click:'🔔 الكليك',countin:'العد 1‑2‑3‑4',fill:'🥁 كسرة كل 4 دورات',you:'🙌 دورك (الباتري ساكتة)',up:'🚀 زيد فالسرعة',
+ upInfo:'زيد فالسرعة: +3 BPM كل 2 دورات، حتى لـ {m}.',grid:'الإيقاع (كيتقرا من اليسار لليمين)',lNorm:'ضربة',lLoud:'قوية',lSoft:'خفيفة',
+ editHelp:'ضغط على مربع باش تبدلو (خاوي ← ضربة ← قوية ← خفيفة). ضغط على سمية الآلة باش تسكتها. التبديلات كتتسجل فهاد التيليفون.',reset:'↺ رجع الإيقاع كيف كان',
+ loop:'الدورة {n}',lv:['','ساهل','متوسط','صعيب'],
+ howT:'كيفاش تتمرن',how:['ختار إيقاع وضغط على ▶. سمعو جوج ولا تلت مرات لول.','بدا بشوية (50% ولا 75%). قرا الشبكة: كل عمود هو عدة، والفراغات الكبار كيبينو الضربات.','شعل «دورك»: الباتري كتسكت، وكيبقاو غير القراقب والتعريجة. دابا نتا اللي كتضرب الباتري.','ملي يولي ساهل، دوز لـ 100%، ومن بعد «زيد فالسرعة».'],
+ note:'هادو نسخ ديال الإيقاعات التقليدية على الباتري، مبسطين باش تتعلم. كل جهة وكل فرقة كتلعبهم شوية بطريقة أخرى: بدل المربعات ودير النسخة ديالك.',offline:'خدام بلا أنترنيت · بلا تسجيل',
+ inst:{kick:'الكيك',snare:'السنير',hat:'الهاي هات',tomH:'توم صغير',tomL:'توم كبير',clap:'التصفيق',qraqeb:'القراقب',naqus:'الناقوس',tarija:'التعريجة'},
+ r:{b68:['أساسيات 6/8','بدا من هنا. أغلب الإيقاعات المغربية فـ 6/8: حسب 1‑2‑3 4‑5‑6. الكيك على 1 والسنير على 4.','قول «واحد جوج تلاتة ربعة خمسة ستة» بصوت عالي وانتا كتضرب.'],
+  chaabi:['الشعبي 6/8','إيقاع الأعراس والنشاط. 6/8 زربان، التصفيق على 3 و 6، التعريجة طويل‑قصير، والكيك كيدخل للـ 1.','خلي الهاي هات خفيف. التصفيق والتعريجة هوما اللي كيشطحو الناس.'],
+  chaabi4:['الشعبي 2/4','النسخة المستقيمة والزربانة اللي كتلعبها بزاف ديال الأوركسترات ديال الأعراس.','ربط الكيك مع الباص، وخلي الضربة الخفيفة ديال السنير خفيفة.'],
+  reggada:['الركادة','من الشرق (وجدة، بركان). توم كبير تقيل وكتاف قويين، كتلعب بالجهد.','ضرب التوم الكبير مزيان على 6: هي «ضربة البارود».'],
+  gnawa:['كناوة','إيقاع كناوي بشوية. القراقب كيلعبو طويل‑قصير، طويل‑قصير، والسنير على نص الوقت.','ما تلعبش تريولي مستقيم: تكى على الضربة الطويلة بحال القراقب.'],
+  jedba:['كناوة الجذبة (زربان)','الجزء ديال الجذبة فالليلة: نفس الإحساس، زربان وقوي.','ستعمل «زيد فالسرعة» باش تطلع من 100 لـ 160 بلا ما يضيع ليك الإحساس.'],
+  aissawa:['عيساوة','إيقاع الزاوية العيساوية من مكناس. 6/8 دوار مع التومات، وكيطلع بشوية.','ضرب التومات بالمعاصم ماشي بالدراعات، باش تصبر بزاف.'],
+  dakka:['الدقة المراكشية','من مراكش. كتحسب فـ 5 (1‑2، 1‑2‑3). كتبدا بشوية وكتزرب حتى للخاتمة الكبيرة.','شعل «زيد فالسرعة»: هكا كتلعب الدقة.']}},
+es:{choose:'Elige un ritmo',tempo:'Tempo',click:'🔔 Clic',countin:'Cuenta 1‑2‑3‑4',fill:'🥁 Redoble cada 4 vueltas',you:'🙌 Tocas tú (batería muda)',up:'🚀 Acelerar',
+ upInfo:'Acelerar: +3 BPM cada 2 vueltas, hasta {m}.',grid:'El groove (se lee de izquierda a derecha)',lNorm:'golpe',lLoud:'fuerte',lSoft:'suave',
+ editHelp:'Toca un cuadro para cambiarlo (vacío → golpe → fuerte → suave). Toca el nombre de un instrumento para silenciarlo. Tus cambios se guardan en este teléfono.',reset:'↺ Restablecer este groove',
+ loop:'Vuelta {n}',lv:['','Fácil','Medio','Difícil'],
+ howT:'Cómo practicar',how:['Elige un ritmo y pulsa ▶. Escúchalo 2 o 3 veces primero.','Empieza despacio (50 % o 75 %). Lee la cuadrícula: cada columna es un conteo, los huecos grandes marcan los pulsos.','Activa “Tocas tú”: la batería se calla y solo suena la percusión marroquí. Ahora tocas tú la batería.','Cuando sea fácil, pasa al 100 % y luego usa “Acelerar”.'],
+ note:'Son versiones para batería de los ritmos tradicionales, simplificadas para aprender. Cada región y cada grupo los toca un poco distinto: cambia los cuadros para hacer tu versión.',offline:'Funciona sin conexión · sin registro',
+ inst:{kick:'Bombo',snare:'Caja',hat:'Hi‑hat',tomH:'Tom agudo',tomL:'Tom de piso',clap:'Palmas',qraqeb:'Qraqeb',naqus:'Naqus',tarija:'Taarija'},
+ r:{b68:['Bases del 6/8','Empieza aquí. Casi todos los grooves marroquíes van en 6/8: cuenta 1‑2‑3 4‑5‑6. Bombo en 1, caja en 4.','Di “UNO dos tres CUATRO cinco seis” en voz alta mientras tocas.'],
+  chaabi:['Chaabi 6/8','El groove de bodas y fiestas. 6/8 rápido con palmas en 3 y 6, la taarija largo‑corto y un bombo que empuja al 1.','Hi‑hat suave. Las palmas y la taarija llevan el baile.'],
+  chaabi4:['Chaabi 2/4','La versión recta y rápida de muchas bandas modernas de chaabi y de bodas.','Junta tu bombo con el bajista y deja la nota fantasma suave.'],
+  reggada:['Reggada','Del Oriente (Oujda, Berkane). Tom de piso pesado, hombros fuertes, se toca fuerte.','Golpea fuerte el tom de piso en el 6: es el “disparo” de la danza del baroud.'],
+  gnawa:['Gnawa','Groove gnawa lento. Las qraqeb (castañuelas de hierro) tocan largo‑corto, con backbeat a medio tiempo.','No toques tresillos rectos: apóyate en la nota larga, como las qraqeb.'],
+  jedba:['Gnawa jedba (rápido)','La parte de trance de una lila: el mismo feeling, más rápido y fuerte.','Usa “Acelerar” para subir de 100 a 160 BPM sin perder el swing.'],
+  aissawa:['Aissawa','Ritmo de la cofradía sufí de Meknes. 6/8 rodante con toms que sube poco a poco.','Toca los toms con las muñecas, no con los brazos, para aguantar mucho.'],
+  dakka:['Dakka marrakchia','De Marrakech. Se cuenta en 5 (1‑2, 1‑2‑3). Empieza lento y acelera hasta un gran final.','Activa “Acelerar”: así se toca la dakka.']}},
+pl:{choose:'Wybierz rytm',tempo:'Tempo',click:'🔔 Klik',countin:'Odliczanie 1‑2‑3‑4',fill:'🥁 Przejście co 4 pętle',you:'🙌 Ty grasz (perkusja wyciszona)',up:'🚀 Przyspieszaj',
+ upInfo:'Przyspieszaj: +3 BPM co 2 pętle, do {m}.',grid:'Groove (czytaj od lewej do prawej)',lNorm:'uderzenie',lLoud:'mocno',lSoft:'cicho',
+ editHelp:'Dotknij kratki, by ją zmienić (puste → uderzenie → mocno → cicho). Dotknij nazwy instrumentu, by go wyciszyć. Zmiany zapisują się w tym telefonie.',reset:'↺ Przywróć ten groove',
+ loop:'Pętla {n}',lv:['','Łatwy','Średni','Trudny'],
+ howT:'Jak ćwiczyć',how:['Wybierz rytm i naciśnij ▶. Najpierw posłuchaj 2–3 razy.','Zacznij wolno (50% lub 75%). Czytaj siatkę: każda kolumna to jedno liczenie, duże odstępy pokazują pulsy.','Włącz „Ty grasz”: zestaw milknie, grają tylko marokańskie perkusjonalia. Teraz ty grasz partię perkusji.','Gdy jest łatwo, przejdź na 100%, potem użyj „Przyspieszaj”.'],
+ note:'To wersje tradycyjnych rytmów na zestaw perkusyjny, uproszczone do nauki. Każdy region i zespół gra je trochę inaczej: zmieniaj kratki i zrób własną wersję.',offline:'Działa offline · bez rejestracji',
+ inst:{kick:'Stopa',snare:'Werbel',hat:'Hi‑hat',tomH:'Tom wysoki',tomL:'Floor tom',clap:'Klaskanie',qraqeb:'Qraqeb',naqus:'Naqus',tarija:'Taarija'},
+ r:{b68:['Podstawy 6/8','Zacznij tutaj. Większość marokańskich groove’ów jest w 6/8: licz 1‑2‑3 4‑5‑6. Stopa na 1, werbel na 4.','Mów na głos „RAZ dwa trzy CZTERY pięć sześć” podczas gry.'],
+  chaabi:['Chaabi 6/8','Groove weselny i imprezowy. Szybkie 6/8, klaskanie na 3 i 6, taarija długo‑krótko i stopa wpadająca na 1.','Hi‑hat lekko. Klaskanie i taarija niosą taniec.'],
+  chaabi4:['Chaabi 2/4','Prosta, szybka wersja grana przez wiele nowoczesnych zespołów chaabi i weselnych.','Zgraj stopę z basistą, a ghost note na werblu graj cicho.'],
+  reggada:['Reggada','Ze wschodu Maroka (Oujda, Berkane). Ciężki floor tom, mocne akcenty, grane głośno.','Uderz mocno floor tom na 6: to „wystrzał” tańca baroud.'],
+  gnawa:['Gnawa','Wolny groove gnawa. Qraqeb (żelazne kastaniety) grają długo‑krótko, z backbeatem w half‑time.','Nie graj równych trioli: opieraj się na długiej nucie, jak qraqeb.'],
+  jedba:['Gnawa jedba (szybko)','Transowa część lili: ten sam feeling, szybciej i mocniej.','Użyj „Przyspieszaj”, by przejść ze 100 do 160 BPM bez utraty swingu.'],
+  aissawa:['Aissawa','Rytm sufickiego bractwa z Meknesu. Toczące się 6/8 z tomami, które powoli rośnie.','Graj tomy nadgarstkami, nie ramionami, żeby wytrzymać długo.'],
+  dakka:['Dakka marrakchia','Z Marrakeszu. Liczona na 5 (1‑2, 1‑2‑3). Zaczyna się wolno i przyspiesza do wielkiego finału.','Włącz „Przyspieszaj”: tak gra się dakkę.']}}
+};
+let L='en';const tr=k=>I18N[L][k]??I18N.en[k];
+/* ---------- state ---------- */
+const S={cur:R[0],bpm:70,click:true,count:true,fill:false,you:false,up:false,mute:{},pat:null};
+function store(k,v){try{localStorage.setItem('mr-'+k,JSON.stringify(v));}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem('mr-'+k));}catch(e){return null;}}
+function patOf(r){const s=load('pat-'+r.id);return s&&typeof s==='object'?Object.assign({},r.p,s):Object.assign({},r.p);}
+const ORDER=['qraqeb','naqus','tarija','clap','hat','tomH','snare','tomL','kick'];
+function rows(){return ORDER.filter(k=>S.pat[k]!==undefined);}
+const maxBpm=()=>Math.min(220,Math.round(S.cur.bpm*1.45));
+/* ---------- UI ---------- */
+function buildList(){
+  $('list').innerHTML=R.map(r=>`<button class="rc${r===S.cur?' on':''}" data-id="${r.id}"><span class="em">${r.em}</span><b>${tr('r')[r.id][0]}</b><i>${r.sig}</i><br><span class="lv lv${r.lv}">${tr('lv')[r.lv]}</span></button>`).join('');
+}
+$('list').onclick=e=>{const b=e.target.closest('.rc');if(b)pick(R.find(r=>r.id===b.dataset.id));};
+function showInfo(){const t=tr('r')[S.cur.id];$('rname').textContent=S.cur.em+' '+t[0];$('rmeta').textContent=S.cur.sig+' · '+tr('lv')[S.cur.lv]+' · '+S.cur.bpm+' BPM';$('rdesc').textContent=t[1];$('rtip').textContent='💡 '+t[2];
+  $('sig').textContent=S.cur.sig;$('upInfo').textContent=S.up?tr('upInfo').replace('{m}',maxBpm()):'';}
+function buildBeats(){const gs=groupStarts(),h=gs.length/2;$('beats').innerHTML=gs.map((p,k)=>`<b class="${k%h===0?'one':''}" data-p="${p}">${k%h+1}</b>`).join('');}
+let CELLS=[],CNTS=[];
+function buildGrid(){
+  const r=S.cur,n=r.count.length,starts=new Set();let a=0;r.groups.forEach(g=>{starts.add(a);a+=g;});
+  const g=$('grid');g.style.gridTemplateColumns=`minmax(64px,90px) repeat(${n},1fr)`;
+  let h='<div></div>';CNTS=[];
+  for(let i=0;i<n;i++)h+=`<div class="cnt${starts.has(i)?' gs':''}" data-ci="${i}">${r.count[i]}</div>`;
+  for(const k of rows()){
+    h+=`<div class="lab${S.mute[k]?' mute':''}" data-k="${k}" style="color:${INST[k].c}">${tr('inst')[k]}</div>`;
+    const s=S.pat[k];
+    for(let i=0;i<n;i++){const ch=s[i]||'.';const v=ch==='X'?3:ch==='x'||ch==='O'?2:ch==='o'?1:0;
+      h+=`<div class="c${starts.has(i)?' gs':''}${v?' v'+v:''}" data-k="${k}" data-i="${i}" style="${v?'background:'+INST[k].c:''}">${ch==='O'?'o':''}</div>`;}
+  }
+  g.innerHTML=h;CELLS=[];CNTS=[...g.querySelectorAll('.cnt')];
+  for(let i=0;i<n;i++)CELLS.push([...g.querySelectorAll(`.c[data-i="${i}"]`)]);
+}
+$('grid').onclick=e=>{
+  const lab=e.target.closest('.lab');if(lab){const k=lab.dataset.k;S.mute[k]=!S.mute[k];lab.classList.toggle('mute',!!S.mute[k]);return;}
+  const c=e.target.closest('.c');if(!c)return;const k=c.dataset.k,i=+c.dataset.i;const s=S.pat[k].split('');
+  const nx={'.':'x','x':'X','X':'o','o':'.','O':'.'};s[i]=nx[s[i]]||'x';S.pat[k]=s.join('');
+  const diff={};for(const kk in S.pat)if(S.pat[kk]!==S.cur.p[kk])diff[kk]=S.pat[kk];store('pat-'+S.cur.id,diff);buildGrid();
+  if(!playing){ensureAudio();const v=s[i]==='X'?1:s[i]==='o'?.35:s[i]==='.'?0:.7;if(v)hit(k,ctx.currentTime+.01,v,false);}
+};
+$('reset').onclick=()=>{store('pat-'+S.cur.id,{});S.pat=Object.assign({},S.cur.p);S.mute={};buildGrid();};
+function setBpm(b){S.bpm=Math.max(40,Math.min(220,Math.round(b)));$('bpm').value=S.bpm;$('bpmbig').innerHTML=S.bpm+' <small>BPM · '+Math.round(S.bpm/S.cur.bpm*100)+'%</small>';
+  [...$('pcts').children].forEach(b=>b.classList.toggle('on',Math.round(S.cur.bpm*b.dataset.p/100)===S.bpm));}
+$('bpm').oninput=e=>setBpm(+e.target.value);
+$('minus').onclick=()=>setBpm(S.bpm-2);$('plus').onclick=()=>setBpm(S.bpm+2);
+$('pcts').innerHTML=[50,75,100,125].map(p=>`<button class="chip" data-p="${p}">${p}%</button>`).join('');
+$('pcts').onclick=e=>{const b=e.target.closest('button');if(b)setBpm(S.cur.bpm*b.dataset.p/100);};
+const OPTS={oClick:'click',oCount:'count',oFill:'fill',oYou:'you',oUp:'up'};
+function showOpts(){for(const id in OPTS)$(id).classList.toggle('on',!!S[OPTS[id]]);showInfo();}
+for(const id in OPTS)$(id).onclick=()=>{const k=OPTS[id];S[k]=!S[k];store('o-'+k,S[k]);showOpts();if(k==='up')upStart=S.bpm;};
+function pick(r){const was=playing;if(playing)stop();S.cur=r;S.pat=patOf(r);S.mute={};store('cur',r.id);S.up=r.id==='dakka'?true:!!load('o-up');
+  buildList();showInfo();buildBeats();buildGrid();setBpm(Math.round(r.bpm*.75));showOpts();
+  const el=document.querySelector('.rc.on');if(el)el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});if(was)start();}
+function setLang(l){L=I18N[l]?l:'en';$('lang').value=L;document.documentElement.lang=L==='ary'?'ar':L;document.documentElement.dir=L==='ary'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));$('howL').innerHTML=tr('how').map(x=>'<li>'+x+'</li>').join('');
+  store('lang',L);buildList();showInfo();buildGrid();loopLabel();}
+$('lang').onchange=e=>setLang(e.target.value);
+/* ---------- audio ---------- */
+let ctx=null,master=null,noise=null;
+function ensureAudio(){
+  if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;comp.connect(ctx.destination);
+    master=ctx.createGain();master.gain.value=.8;master.connect(comp);
+    const len=ctx.sampleRate;noise=ctx.createBuffer(1,len,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+    const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0);}
+  if(ctx.state!=='running')ctx.resume();
+}
+function env(t,v,a,d){const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(v,.001),t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d);g.connect(master);return g;}
+function osc(type,f0,f1,t,dur,g){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.7);o.connect(g);o.start(t);o.stop(t+dur+.05);}
+function nz(t,dur,g,ftype,f,q){const s=ctx.createBufferSource();s.buffer=noise;const fl=ctx.createBiquadFilter();fl.type=ftype;fl.frequency.value=f;if(q)fl.Q.value=q;s.connect(fl);fl.connect(g);s.start(t,Math.random()*.5);s.stop(t+dur+.05);}
+function hit(k,t,v,open){
+  switch(k){
+  case 'kick':{const g=env(t,1.1*v,.002,.38);osc('sine',140,42,t,.4,g);const c=env(t,.25*v,.001,.02);nz(t,.03,c,'lowpass',3000);break;}
+  case 'snare':{const g=env(t,.55*v,.001,.17);nz(t,.2,g,'highpass',1400);const g2=env(t,.45*v,.001,.09);osc('triangle',220,160,t,.1,g2);break;}
+  case 'hat':{const d=open?.32:.045;const g=env(t,.45*v,.001,d);nz(t,d,g,'highpass',7500);break;}
+  case 'tomH':{const g=env(t,.75*v,.002,.28);osc('sine',230,165,t,.3,g);break;}
+  case 'tomL':{const g=env(t,.95*v,.002,.42);osc('sine',115,78,t,.45,g);const c=env(t,.15*v,.001,.03);nz(t,.04,c,'bandpass',900,1);break;}
+  case 'clap':{for(let i=0;i<3;i++){const g=env(t+i*.011,1.0*v,.001,i<2?.012:.13);nz(t+i*.011,.14,g,'bandpass',1250,1.2);}break;}
+  case 'qraqeb':{for(const[dt,f]of[[0,3300],[.016,2600]]){const g=env(t+dt,1.3*v,.0005,.05);nz(t+dt,.06,g,'bandpass',f,4);const g2=env(t+dt,.12*v,.0005,.05);osc('square',f*1.13,0,t+dt,.06,g2);}break;}
+  case 'naqus':{for(const f of[1180,1730,2610]){const g=env(t,.11*v,.0005,.22);osc('square',f,0,t,.25,g);}const g=env(t,.3*v,.0005,.03);nz(t,.04,g,'highpass',4000);break;}
+  case 'tarija':{const g=env(t,.55*v,.001,.09);osc('sine',420,330,t,.1,g);const g2=env(t,.25*v,.001,.12);nz(t,.13,g2,'bandpass',2600,2);break;}
+  case 'click':{const g=env(t,.45*v,.001,.04);osc('sine',open?1700:1150,0,t,.06,g);break;}
+  }
+}
+/* ---------- scheduler ---------- */
+let playing=false,timer=null,nextT=0,step=0,loopN=0,countLeft=0,upStart=70,wake=null;const Q=[];
+const KIT=new Set(['kick','snare','hat','tomH','tomL']);
+function pulseDur(){return 60/(S.bpm*S.cur.sub);}
+function groupStarts(){const a=[];let x=0;S.cur.groups.forEach(g=>{a.push(x);x+=g;});return a;}
+function scheduleStep(t){
+  const r=S.cur,n=r.count.length,gs=groupStarts();
+  if(countLeft>0){ // count-in: one click per beat group
+    if(gs.includes(step)){const idx=gs.indexOf(step);hit('click',t,1,idx===0);Q.push({t,cnt:idx+1});}
+    Q.push({t,step,count:true});
+    step++;if(step>=n){step=0;countLeft=0;loopN=1;Q.push({t:t+pulseDur(),loop:1});}
+    return;
+  }
+  const fillZone=S.fill&&loopN%4===0&&step>=n-(gs.length>2?r.groups[gs.length-1]+r.groups[gs.length-2]:r.groups[gs.length-1]);
+  for(const k of rows()){
+    if(S.mute[k])continue;if(S.you&&KIT.has(k))continue;
+    if(fillZone&&KIT.has(k)&&k!=='kick')continue;
+    const ch=S.pat[k][step];if(!ch||ch==='.')continue;
+    if(fillZone&&k==='kick')continue;
+    hit(k,t,ch==='X'?1:ch==='o'?.35:.7,ch==='O');
+  }
+  if(fillZone&&!S.you){const z=n-step;const len=(gs.length>2?r.groups[gs.length-1]+r.groups[gs.length-2]:r.groups[gs.length-1]);const pos=len-z;
+    const seq=['snare','snare','tomH','tomH','tomL','tomL','kick'];const k=seq[Math.min(seq.length-1,Math.floor(pos/len*seq.length))];hit(k,t,pos===len-1?1:.75,false);
+    if(z===1)hit('kick',t,.9,false);}
+  if(S.click&&gs.includes(step))hit('click',t,.8,step===0);
+  Q.push({t,step});
+  step++;
+  if(step>=n){step=0;loopN++;Q.push({t:t+pulseDur(),loop:loopN});
+    if(S.up&&loopN%2===1&&loopN>1){const nb=Math.min(maxBpm(),S.bpm+3);if(nb!==S.bpm)Q.push({t:t+pulseDur(),bpm:nb});S.bpm=nb;}}
+}
+function tick(){while(nextT<ctx.currentTime+.12){scheduleStep(nextT);nextT+=pulseDur();}}
+function start(){ensureAudio();playing=true;step=0;loopN=S.count?0:1;countLeft=S.count?1:0;nextT=ctx.currentTime+.08;upStart=S.bpm;
+  timer=setInterval(tick,20);tick();$('play').textContent='■';loopLabel();
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});}catch(e){}requestAnimationFrame(draw);}
+function stop(){playing=false;clearInterval(timer);Q.length=0;$('play').textContent='▶';$('count').classList.remove('show');
+  CELLS.forEach(c=>c.forEach(x=>x.classList.remove('ph')));CNTS.forEach(x=>x.classList.remove('ph'));document.querySelectorAll('.beats b').forEach(b=>b.classList.remove('on'));
+  if(wake){wake.release().catch(()=>{});wake=null;}}
+$('play').onclick=()=>playing?stop():start();
+let lastStep=-1;
+function loopLabel(n){ $('loopn').textContent=tr('loop').replace('{n}',n??(playing?Math.max(1,loopN):1)); }
+function draw(){
+  if(!playing)return;const now=ctx.currentTime;
+  while(Q.length&&Q[0].t<=now){const e=Q.shift();
+    if(e.cnt){$('count').textContent=e.cnt;$('count').classList.add('show');}
+    if(e.loop){loopLabel(e.loop);$('count').classList.remove('show');}
+    if(e.bpm)setBpm(e.bpm);
+    if(e.step!==undefined&&!e.count){
+      if(lastStep>=0&&CELLS[lastStep]){CELLS[lastStep].forEach(x=>x.classList.remove('ph'));CNTS[lastStep]&&CNTS[lastStep].classList.remove('ph');}
+      CELLS[e.step]&&CELLS[e.step].forEach(x=>x.classList.add('ph'));CNTS[e.step]&&CNTS[e.step].classList.add('ph');lastStep=e.step;
+      if(groupStarts().includes(e.step))document.querySelectorAll('.beats b').forEach(b=>b.classList.toggle('on',+b.dataset.p===e.step));
+    }}
+  requestAnimationFrame(draw);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing&&navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});});
+/* ---------- init ---------- */
+S.click=load('o-click')??true;S.count=load('o-count')??true;S.fill=!!load('o-fill');S.you=!!load('o-you');
+{let l=load('lang');if(!l){const n=(navigator.language||'en').toLowerCase();l=n.startsWith('fr')?'fr':n.startsWith('ar')?'ary':n.startsWith('es')?'es':n.startsWith('pl')?'pl':'en';}
+ const c=R.find(r=>r.id===load('cur'))||R[0];S.cur=c;S.pat=patOf(c);setLang(l);pick(c);}
+</script>
+</body>
+</html>
