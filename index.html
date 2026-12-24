@@ -106,12 +106,12 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin:18px 0}
   <div class="row">
     <button class="chip" id="oClick" data-t="click"></button>
     <button class="chip" id="oCount" data-t="countin"></button>
-    <button class="chip" id="oFill" data-t="fill"></button>
     <button class="chip" id="oYou" data-t="you"></button>
     <button class="chip" id="oUp" data-t="up"></button>
   </div>
   <div class="small" id="upInfo"></div>
 </section>
+
 
 <section class="card">
   <div class="row" style="justify-content:space-between;margin:0 0 6px"><h2 data-t="grid" style="margin:0"></h2><span><button class="chip" id="vGrid" data-t="vGrid"></button> <button class="chip" id="vStaff" data-t="vStaff"></button></span></div>
@@ -120,6 +120,21 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin:18px 0}
   <div class="legend"><span><i></i><span data-t="lNorm"></span></span><span><i style="box-shadow:inset 0 0 0 2px #fff"></i><span data-t="lLoud"></span></span><span><i style="opacity:.45"></i><span data-t="lSoft"></span></span><span><b style="color:var(--acc)">»</b> <span data-t="lDbl"></span></span></div>
   <p class="small" data-t="editHelp"></p><p class="small" data-t="lvlInfo"></p>
   <button id="reset" data-t="reset"></button>
+</section>
+<section class="card">
+  <h2 data-t="bandT"></h2>
+  <div class="row"><button class="chip" id="oBass" data-t="bass"></button><button class="chip" id="oMel" data-t="mel"></button></div>
+  <label class="small" style="display:block"><span data-t="bandVol"></span><input type="range" id="bvol" min="0" max="1.5" step="0.05" dir="ltr"></label>
+  <p class="small" id="bandInfo"></p>
+</section>
+
+<section class="card">
+  <h2 data-t="fillT"></h2>
+  <div class="row" id="fills"></div>
+  <div style="direction:ltr;background:#f7efe6;border-radius:10px;padding:6px 4px;margin:6px 0"><svg id="fstaff" width="100%"></svg></div>
+  <div class="row"><button class="chip" id="oFill" data-t="fillAuto"></button><span id="fevery" class="row" style="margin:0"></span></div>
+  <button id="fNow" style="width:100%;font-weight:700;margin-top:4px" data-t="fillNow"></button>
+  <p class="small" data-t="fillHelp"></p>
 </section>
 
 <section class="card help"><h2 data-t="howT"></h2><ol id="howL"></ol>
@@ -179,7 +194,7 @@ const R=[
 ];
 /* ---------- texts ---------- */
 const I18N={
-en:{vStaff:'🎼 Notes',vGrid:'▦ Grid',lvl:['Beginner','Normal','Advanced'],lDbl:'double (2 fast hits)',lvlInfo:'Advanced adds ghost notes, double hits (») and harder fills. Beginner keeps only the main hits.',choose:'Choose a rhythm',tempo:'Tempo',click:'🔔 Click',countin:'1‑2‑3‑4 Count-in',fill:'🥁 Fill every 4 loops',you:'🙌 You play (kit muted)',up:'🚀 Speed up',
+en:{bandT:"🎸 Play-along band",bass:"🎸 Bass",mel:"🎻 Melody",bandVol:"Band volume",bandInfo:"Bass and {i} play with the rhythm, so it feels like playing with a band. The music changes every loop.",ins_violin:"violin (kamanja)",ins_reed:"ghaita",ins_ribab:"ribab",ins_flute:"flute (nay)",ins_pluck:"lute (gimbri / oud)",fillT:"🥁 Fill library",fSnare:"Snare run",fToms:"Down the toms",fKS:"Kick & snare",fDbl:"Double strokes",fStop:"The stop",fillAuto:"Auto fill",every:"every {n} loops",fillNow:"▶ Play this fill on the next loop",fillHelp:"Pick a fill and read it on the sheet. The fill takes the second half of the loop, then a crash brings you back to the 1.",vStaff:'🎼 Notes',vGrid:'▦ Grid',lvl:['Beginner','Normal','Advanced'],lDbl:'double (2 fast hits)',lvlInfo:'Advanced adds ghost notes, double hits (») and harder fills. Beginner keeps only the main hits.',choose:'Choose a rhythm',tempo:'Tempo',click:'🔔 Click',countin:'1‑2‑3‑4 Count-in',fill:'🥁 Fill every 4 loops',you:'🙌 You play (kit muted)',up:'🚀 Speed up',
  upInfo:'Speed up: +3 BPM every 2 loops, up to {m}.',grid:'The groove (read left to right)',lNorm:'hit',lLoud:'loud',lSoft:'soft',
  editHelp:'Tap a square to change it (empty → hit → loud → soft → double). Tap an instrument name to mute it. Your changes are saved on this phone.',reset:'↺ Reset this groove',
  loop:'Loop {n}',lv:['','Easy','Medium','Hard'],
@@ -194,7 +209,7 @@ en:{vStaff:'🎼 Notes',vGrid:'▦ Grid',lvl:['Beginner','Normal','Advanced'],lD
   jedba:['Gnawa jedba (fast)','The trance part of a lila: the same feel, faster and harder.','Use “Speed up” to grow from 100 to 160 BPM without losing the swing.'],
   aissawa:['Aissawa','Sufi brotherhood rhythm from Meknes. Rolling 6/8 with toms that slowly builds up.','Play the toms with your wrists, not your arms, so you can go for a long time.'],
   dakka:['Dakka Marrakchia','From Marrakech. Counted in 5 (1‑2, 1‑2‑3). It starts slow and speeds up to a big finish.','Turn on “Speed up”: that is how dakka is played.']}},
-fr:{vStaff:'🎼 Partition',vGrid:'▦ Grille',lvl:['Débutant','Normal','Avancé'],lDbl:'double (2 coups rapides)',lvlInfo:'Avancé ajoute des notes fantômes, des doubles (») et des breaks plus durs. Débutant garde seulement les coups principaux.',choose:'Choisis un rythme',tempo:'Tempo',click:'🔔 Clic',countin:'Décompte 1‑2‑3‑4',fill:'🥁 Break toutes les 4 boucles',you:'🙌 À toi (batterie coupée)',up:'🚀 Accélérer',
+fr:{bandT:"🎸 Groupe d’accompagnement",bass:"🎸 Basse",mel:"🎻 Mélodie",bandVol:"Volume du groupe",bandInfo:"La basse et {i} jouent avec le rythme, comme si tu jouais avec un groupe. La musique change à chaque boucle.",ins_violin:"le violon (kamanja)",ins_reed:"la ghaita",ins_ribab:"le ribab",ins_flute:"la flûte (nay)",ins_pluck:"le luth (guembri / oud)",fillT:"🥁 Bibliothèque de breaks",fSnare:"Roulement caisse claire",fToms:"Descente de toms",fKS:"Grosse caisse & caisse claire",fDbl:"Doubles frappes",fStop:"Le stop",fillAuto:"Break auto",every:"toutes les {n} boucles",fillNow:"▶ Jouer ce break à la prochaine boucle",fillHelp:"Choisis un break et lis‑le sur la partition. Il prend la deuxième moitié de la boucle, puis une cymbale crash te ramène au 1.",vStaff:'🎼 Partition',vGrid:'▦ Grille',lvl:['Débutant','Normal','Avancé'],lDbl:'double (2 coups rapides)',lvlInfo:'Avancé ajoute des notes fantômes, des doubles (») et des breaks plus durs. Débutant garde seulement les coups principaux.',choose:'Choisis un rythme',tempo:'Tempo',click:'🔔 Clic',countin:'Décompte 1‑2‑3‑4',fill:'🥁 Break toutes les 4 boucles',you:'🙌 À toi (batterie coupée)',up:'🚀 Accélérer',
  upInfo:'Accélérer : +3 BPM toutes les 2 boucles, jusqu’à {m}.',grid:'Le groove (se lit de gauche à droite)',lNorm:'coup',lLoud:'fort',lSoft:'doux',
  editHelp:'Touche une case pour la changer (vide → coup → fort → doux → double). Touche le nom d’un instrument pour le couper. Tes changements restent sur ce téléphone.',reset:'↺ Remettre ce groove',
  loop:'Boucle {n}',lv:['','Facile','Moyen','Difficile'],
@@ -209,7 +224,7 @@ fr:{vStaff:'🎼 Partition',vGrid:'▦ Grille',lvl:['Débutant','Normal','Avanc�
   jedba:['Gnaoua jedba (rapide)','La partie transe d’une lila : même feeling, plus vite et plus fort.','Utilise « Accélérer » pour monter de 100 à 160 BPM sans perdre le swing.'],
   aissawa:['Aïssawa','Rythme de la confrérie soufie de Meknès. 6/8 roulant avec des toms qui monte doucement.','Joue les toms avec les poignets, pas les bras, pour tenir longtemps.'],
   dakka:['Dakka marrakchia','De Marrakech. Compté en 5 (1‑2, 1‑2‑3). Ça commence lentement et accélère jusqu’à un grand final.','Active « Accélérer » : c’est comme ça qu’on joue la dakka.']}},
-ary:{vStaff:'🎼 النوتة',vGrid:'▦ الشبكة',lvl:['مبتدئ','عادي','متقدم'],lDbl:'دوبل (جوج ضربات زربانين)',lvlInfo:'المتقدم فيه ضربات خفاف، دوبل (») وكسرات صعاب. المبتدئ فيه غير الضربات الأساسية.',choose:'ختار شي إيقاع',tempo:'السرعة',click:'🔔 الكليك',countin:'العد 1‑2‑3‑4',fill:'🥁 كسرة كل 4 دورات',you:'🙌 دورك (الباتري ساكتة)',up:'🚀 زيد فالسرعة',
+ary:{bandT:"🎸 فرقة كتعاونك",bass:"🎸 الباص",mel:"🎻 اللحن",bandVol:"صوت الفرقة",bandInfo:"الباص و{i} كيلعبو مع الإيقاع، بحال إلا كتلعب مع فرقة. الموسيقى كتبدل كل دورة.",ins_violin:"الكمنجة",ins_reed:"الغيطة",ins_ribab:"الرباب",ins_flute:"الناي",ins_pluck:"الكنبري / العود",fillT:"🥁 مكتبة الكسرات",fSnare:"رولي السنير",fToms:"نزلة التومات",fKS:"كيك وسنير",fDbl:"ضربات دوبل",fStop:"الوقفة",fillAuto:"كسرة أوتوماتيك",every:"كل {n} دورات",fillNow:"▶ لعب هاد الكسرة فالدورة الجاية",fillHelp:"ختار كسرة وقراها فالنوتة. الكسرة كتاخد النص الثاني ديال الدورة، ومن بعد الكراش كيرجعك للـ 1.",vStaff:'🎼 النوتة',vGrid:'▦ الشبكة',lvl:['مبتدئ','عادي','متقدم'],lDbl:'دوبل (جوج ضربات زربانين)',lvlInfo:'المتقدم فيه ضربات خفاف، دوبل (») وكسرات صعاب. المبتدئ فيه غير الضربات الأساسية.',choose:'ختار شي إيقاع',tempo:'السرعة',click:'🔔 الكليك',countin:'العد 1‑2‑3‑4',fill:'🥁 كسرة كل 4 دورات',you:'🙌 دورك (الباتري ساكتة)',up:'🚀 زيد فالسرعة',
  upInfo:'زيد فالسرعة: +3 BPM كل 2 دورات، حتى لـ {m}.',grid:'الإيقاع (كيتقرا من اليسار لليمين)',lNorm:'ضربة',lLoud:'قوية',lSoft:'خفيفة',
  editHelp:'ضغط على مربع باش تبدلو (خاوي ← ضربة ← قوية ← خفيفة ← دوبل). ضغط على سمية الآلة باش تسكتها. التبديلات كتتسجل فهاد التيليفون.',reset:'↺ رجع الإيقاع كيف كان',
  loop:'الدورة {n}',lv:['','ساهل','متوسط','صعيب'],
@@ -224,7 +239,7 @@ ary:{vStaff:'🎼 النوتة',vGrid:'▦ الشبكة',lvl:['مبتدئ','عا
   jedba:['كناوة الجذبة (زربان)','الجزء ديال الجذبة فالليلة: نفس الإحساس، زربان وقوي.','ستعمل «زيد فالسرعة» باش تطلع من 100 لـ 160 بلا ما يضيع ليك الإحساس.'],
   aissawa:['عيساوة','إيقاع الزاوية العيساوية من مكناس. 6/8 دوار مع التومات، وكيطلع بشوية.','ضرب التومات بالمعاصم ماشي بالدراعات، باش تصبر بزاف.'],
   dakka:['الدقة المراكشية','من مراكش. كتحسب فـ 5 (1‑2، 1‑2‑3). كتبدا بشوية وكتزرب حتى للخاتمة الكبيرة.','شعل «زيد فالسرعة»: هكا كتلعب الدقة.']}},
-es:{vStaff:'🎼 Partitura',vGrid:'▦ Cuadrícula',lvl:['Principiante','Normal','Avanzado'],lDbl:'doble (2 golpes rápidos)',lvlInfo:'Avanzado añade notas fantasma, dobles (») y redobles más difíciles. Principiante deja solo los golpes principales.',choose:'Elige un ritmo',tempo:'Tempo',click:'🔔 Clic',countin:'Cuenta 1‑2‑3‑4',fill:'🥁 Redoble cada 4 vueltas',you:'🙌 Tocas tú (batería muda)',up:'🚀 Acelerar',
+es:{bandT:"🎸 Banda de acompañamiento",bass:"🎸 Bajo",mel:"🎻 Melodía",bandVol:"Volumen de la banda",bandInfo:"El bajo y {i} tocan con el ritmo, como si tocaras con una banda. La música cambia en cada vuelta.",ins_violin:"el violín (kamanja)",ins_reed:"la ghaita",ins_ribab:"el ribab",ins_flute:"la flauta (nay)",ins_pluck:"el laúd (guembri / oud)",fillT:"🥁 Biblioteca de redobles",fSnare:"Redoble de caja",fToms:"Bajada de toms",fKS:"Bombo y caja",fDbl:"Golpes dobles",fStop:"El corte",fillAuto:"Redoble automático",every:"cada {n} vueltas",fillNow:"▶ Tocar este redoble en la próxima vuelta",fillHelp:"Elige un redoble y léelo en la partitura. Ocupa la segunda mitad de la vuelta y luego un crash te devuelve al 1.",vStaff:'🎼 Partitura',vGrid:'▦ Cuadrícula',lvl:['Principiante','Normal','Avanzado'],lDbl:'doble (2 golpes rápidos)',lvlInfo:'Avanzado añade notas fantasma, dobles (») y redobles más difíciles. Principiante deja solo los golpes principales.',choose:'Elige un ritmo',tempo:'Tempo',click:'🔔 Clic',countin:'Cuenta 1‑2‑3‑4',fill:'🥁 Redoble cada 4 vueltas',you:'🙌 Tocas tú (batería muda)',up:'🚀 Acelerar',
  upInfo:'Acelerar: +3 BPM cada 2 vueltas, hasta {m}.',grid:'El groove (se lee de izquierda a derecha)',lNorm:'golpe',lLoud:'fuerte',lSoft:'suave',
  editHelp:'Toca un cuadro para cambiarlo (vacío → golpe → fuerte → suave → doble). Toca el nombre de un instrumento para silenciarlo. Tus cambios se guardan en este teléfono.',reset:'↺ Restablecer este groove',
  loop:'Vuelta {n}',lv:['','Fácil','Medio','Difícil'],
@@ -239,7 +254,7 @@ es:{vStaff:'🎼 Partitura',vGrid:'▦ Cuadrícula',lvl:['Principiante','Normal'
   jedba:['Gnawa jedba (rápido)','La parte de trance de una lila: el mismo feeling, más rápido y fuerte.','Usa “Acelerar” para subir de 100 a 160 BPM sin perder el swing.'],
   aissawa:['Aissawa','Ritmo de la cofradía sufí de Meknes. 6/8 rodante con toms que sube poco a poco.','Toca los toms con las muñecas, no con los brazos, para aguantar mucho.'],
   dakka:['Dakka marrakchia','De Marrakech. Se cuenta en 5 (1‑2, 1‑2‑3). Empieza lento y acelera hasta un gran final.','Activa “Acelerar”: así se toca la dakka.']}},
-pl:{vStaff:'🎼 Nuty',vGrid:'▦ Siatka',lvl:['Początkujący','Normalny','Zaawansowany'],lDbl:'podwójne (2 szybkie uderzenia)',lvlInfo:'Zaawansowany dodaje ghost notes, podwójne uderzenia (») i trudniejsze przejścia. Początkujący zostawia tylko główne uderzenia.',choose:'Wybierz rytm',tempo:'Tempo',click:'🔔 Klik',countin:'Odliczanie 1‑2‑3‑4',fill:'🥁 Przejście co 4 pętle',you:'🙌 Ty grasz (perkusja wyciszona)',up:'🚀 Przyspieszaj',
+pl:{bandT:"🎸 Zespół do grania",bass:"🎸 Bas",mel:"🎻 Melodia",bandVol:"Głośność zespołu",bandInfo:"Bas i {i} grają z rytmem, jakbyś grał z zespołem. Muzyka zmienia się co pętlę.",ins_violin:"skrzypce (kamanja)",ins_reed:"ghaita",ins_ribab:"ribab",ins_flute:"flet (nay)",ins_pluck:"lutnia (gimbri / oud)",fillT:"🥁 Biblioteka przejść",fSnare:"Werbel",fToms:"W dół po tomach",fKS:"Stopa i werbel",fDbl:"Podwójne uderzenia",fStop:"Stop",fillAuto:"Auto przejście",every:"co {n} pętle",fillNow:"▶ Zagraj to przejście w następnej pętli",fillHelp:"Wybierz przejście i przeczytaj je z nut. Zajmuje drugą połowę pętli, potem crash wraca na 1.",vStaff:'🎼 Nuty',vGrid:'▦ Siatka',lvl:['Początkujący','Normalny','Zaawansowany'],lDbl:'podwójne (2 szybkie uderzenia)',lvlInfo:'Zaawansowany dodaje ghost notes, podwójne uderzenia (») i trudniejsze przejścia. Początkujący zostawia tylko główne uderzenia.',choose:'Wybierz rytm',tempo:'Tempo',click:'🔔 Klik',countin:'Odliczanie 1‑2‑3‑4',fill:'🥁 Przejście co 4 pętle',you:'🙌 Ty grasz (perkusja wyciszona)',up:'🚀 Przyspieszaj',
  upInfo:'Przyspieszaj: +3 BPM co 2 pętle, do {m}.',grid:'Groove (czytaj od lewej do prawej)',lNorm:'uderzenie',lLoud:'mocno',lSoft:'cicho',
  editHelp:'Dotknij kratki, by ją zmienić (puste → uderzenie → mocno → cicho → podwójne). Dotknij nazwy instrumentu, by go wyciszyć. Zmiany zapisują się w tym telefonie.',reset:'↺ Przywróć ten groove',
  loop:'Pętla {n}',lv:['','Łatwy','Średni','Trudny'],
@@ -257,7 +272,7 @@ pl:{vStaff:'🎼 Nuty',vGrid:'▦ Siatka',lvl:['Początkujący','Normalny','Zaaw
 };
 let L='en';const tr=k=>I18N[L][k]??I18N.en[k];
 /* ---------- state ---------- */
-const S={lvl:1,cur:R[0],bpm:70,click:true,count:true,fill:false,you:false,up:false,mute:{},pat:null};
+const S={fillIdx:1,fillEvery:4,fillAt:0,bass:true,mel:true,bandVol:.8,lvl:1,cur:R[0],bpm:70,click:true,count:true,fill:false,you:false,up:false,mute:{},pat:null};
 function store(k,v){try{localStorage.setItem('mr-'+k,JSON.stringify(v));}catch(e){}}
 function load(k){try{return JSON.parse(localStorage.getItem('mr-'+k));}catch(e){return null;}}
 function easy(r){const gs=new Set();let a=0;r.groups.forEach(g=>{gs.add(a);a+=g;});const o={};
@@ -316,25 +331,33 @@ $('bpm').oninput=e=>setBpm(+e.target.value);
 $('minus').onclick=()=>setBpm(S.bpm-2);$('plus').onclick=()=>setBpm(S.bpm+2);
 $('pcts').innerHTML=[50,75,100,125].map(p=>`<button class="chip" data-p="${p}">${p}%</button>`).join('');
 $('pcts').onclick=e=>{const b=e.target.closest('button');if(b)setBpm(S.cur.bpm*b.dataset.p/100);};
-const OPTS={oClick:'click',oCount:'count',oFill:'fill',oYou:'you',oUp:'up'};
+const OPTS={oClick:'click',oCount:'count',oYou:'you',oUp:'up',oBass:'bass',oMel:'mel'};
 function showOpts(){for(const id in OPTS)$(id).classList.toggle('on',!!S[OPTS[id]]);showInfo();}
 for(const id in OPTS)$(id).onclick=()=>{const k=OPTS[id];S[k]=!S[k];store('o-'+k,S[k]);showOpts();if(k==='you')drawStaff();if(k==='up')upStart=S.bpm;};
 function buildLvls(){$('lvls').innerHTML=[0,1,2].map(i=>`<button class="chip${S.lvl===i?' on':''}" data-l="${i}">${['🟢','🟡','🔴'][i]} ${tr('lvl')[i]}</button>`).join('');}
 $('lvls').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lvl=+b.dataset.l;store('lvl',S.lvl);pick(S.cur);};
+$('fills').onclick=e=>{const b=e.target.closest('button');if(b){S.fillIdx=+b.dataset.i;store('fillIdx',S.fillIdx);drawFill();}};
+$('fevery').onclick=e=>{const b=e.target.closest('button');if(b){S.fillEvery=+b.dataset.e;S.fill=true;store('fillEvery',S.fillEvery);store('o-fill',true);drawFill();}};
+$('oFill').onclick=()=>{S.fill=!S.fill;store('o-fill',S.fill);drawFill();};
+$('fNow').onclick=()=>{if(playing)S.fillAt=loopN+1;else{S.fillAt=S.count?2:2;start();}};
+$('bvol').oninput=e=>{S.bandVol=+e.target.value;store('bvol',S.bandVol);};
+function bandInfo(){const st=STYLE[S.cur.id]||['minor','violin'];$('bandInfo').textContent=tr('bandInfo').replace('{i}',tr('ins_'+st[1]));}
 function pick(r){const was=playing;if(playing)stop();S.cur=r;S.pat=patOf(r);S.mute={};store('cur',r.id);S.up=r.id==='dakka'?true:!!load('o-up');
-  buildList();buildLvls();showInfo();buildBeats();buildGrid();setBpm(Math.round(r.bpm*[.6,.75,1][S.lvl]));showOpts();
+  buildList();buildLvls();showInfo();buildBeats();buildGrid();bandInfo();setBpm(Math.round(r.bpm*[.6,.75,1][S.lvl]));showOpts();
   const el=document.querySelector('.rc.on');if(el)el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});if(was)start();}
 function setLang(l){L=I18N[l]?l:'en';$('lang').value=L;document.documentElement.lang=L==='ary'?'ar':L;document.documentElement.dir=L==='ary'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));$('howL').innerHTML=tr('how').map(x=>'<li>'+x+'</li>').join('');
-  store('lang',L);buildList();buildLvls();showInfo();buildGrid();loopLabel();}
+  store('lang',L);buildList();buildLvls();bandInfo();drawFill();showInfo();buildGrid();loopLabel();}
 $('lang').onchange=e=>setLang(e.target.value);
 
 /* ---------- staff notation ---------- */
 const POS={bendir:6,kick:7,tomL:5,snare:3,tomH:1,hat:-1,clap:-2,tarija:-3,qraqeb:-4,naqus:-4}; // half-steps from top line (y = top + pos*5)
 const XHEAD=new Set(['hat','clap','qraqeb','naqus']);
-let SCOLS=[];
-function drawStaff(){
-  const r=S.cur,n=r.count.length,top=58,W=26,x0=56,w=x0+n*W+14,h=140;const svg=$('staff');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+let SCOLS=[],FCOLS=[];
+function drawStaff(svg,pat,live){
+  if(!svg){svg=$('staff');pat=S.pat;live=true;}
+  const prs=ORDER.filter(k=>pat[k]!==undefined),hid=k=>live&&(S.mute[k]||(S.you&&KIT.has(k)));
+  const r=S.cur,n=r.count.length,top=58,W=26,x0=56,w=x0+n*W+14,h=140;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
   const ink='#1a120c';let o='';
   for(let i=0;i<5;i++)o+=`<line x1="4" x2="${w-4}" y1="${top+i*10}" y2="${top+i*10}" stroke="${ink}" stroke-width=".8"/>`;
   o+=`<rect x="10" y="${top+10}" width="3" height="20" fill="${ink}"/><rect x="16" y="${top+10}" width="3" height="20" fill="${ink}"/>`;
@@ -342,17 +365,17 @@ function drawStaff(){
   const barLen=ts[1]==='8'?+ts[0]:+ts[0]*r.sub;
   for(let b=barLen;b<n;b+=barLen)o+=`<line x1="${x0+b*W-6}" x2="${x0+b*W-6}" y1="${top}" y2="${top+40}" stroke="${ink}" stroke-width="1"/>`;
   o+=`<line x1="${w-8}" x2="${w-8}" y1="${top}" y2="${top+40}" stroke="${ink}" stroke-width="1"/><line x1="${w-4}" x2="${w-4}" y1="${top}" y2="${top+40}" stroke="${ink}" stroke-width="2.5"/>`;
-  SCOLS=[];for(let i=0;i<n;i++)o+=`<rect class="sc" data-i="${i}" x="${x0+i*W-W/2+2}" y="2" width="${W-2}" height="${h-4}" rx="4" fill="#e8a33d" opacity="0"/>`;
+  for(let i=0;i<n;i++)o+=`<rect class="sc" data-i="${i}" x="${x0+i*W-W/2+2}" y="2" width="${W-2}" height="${h-4}" rx="4" fill="#e8a33d" opacity="0"/>`;
   const stemTop=top-36;const stems=[];
   for(let i=0;i<n;i++){const x=x0+i*W;let minY=1e9,any=false,acc=false,roll=false;
-    for(const k of rows()){if(S.mute[k]||(S.you&&KIT.has(k)))continue;const ch=S.pat[k][i];if(!ch||ch==='.')continue;any=true;
+    for(const k of prs){if(hid(k))continue;const ch=pat[k][i];if(!ch||ch==='.')continue;any=true;
       const y=top+POS[k]*5;minY=Math.min(minY,y);if(ch==='X')acc=true;if(ch==='r')roll=true;
       if(POS[k]<0)for(let ly=top-10;ly>=y-1;ly-=10)o+=`<line x1="${x-8}" x2="${x+8}" y1="${ly}" y2="${ly}" stroke="${ink}" stroke-width=".8"/>`;
       if(XHEAD.has(k)){o+=`<path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x-4} ${y+4}L${x+4} ${y-4}" stroke="${ink}" stroke-width="1.6"/>`;if(ch==='O')o+=`<circle cx="${x}" cy="${y-9}" r="3" fill="none" stroke="${ink}"/>`;}
       else o+=`<ellipse cx="${x}" cy="${y}" rx="5.2" ry="3.8" transform="rotate(-20 ${x} ${y})" fill="${k==='tarija'?'#b0302b':ink}"/>`;
       if(ch==='o')o+=`<text x="${x-11}" y="${y+4}" font-size="12" fill="${ink}">(</text><text x="${x+7}" y="${y+4}" font-size="12" fill="${ink}">)</text>`;}
     if(any){
-      const yb=Math.max(...rows().filter(k=>!(S.mute[k]||(S.you&&KIT.has(k)))&&S.pat[k][i]&&S.pat[k][i]!=='.').map(k=>top+POS[k]*5));
+      const yb=Math.max(...prs.filter(k=>!hid(k)&&pat[k][i]&&pat[k][i]!=='.').map(k=>top+POS[k]*5));
       o+=`<line x1="${x+5}" x2="${x+5}" y1="${stemTop}" y2="${yb-2}" stroke="${ink}" stroke-width="1.2"/>`;
       if(acc)o+=`<path d="M${x-1} ${stemTop-15}L${x+11} ${stemTop-11}L${x-1} ${stemTop-7}" fill="none" stroke="${ink}" stroke-width="1.8"/>`;
       if(roll)o+=`<path d="M${x+1} ${stemTop+16}L${x+9} ${stemTop+12}M${x+1} ${stemTop+20}L${x+9} ${stemTop+16}" stroke="${ink}" stroke-width="1.6"/>`;
@@ -364,17 +387,42 @@ function drawStaff(){
     else if(ins.length===1){const x=x0+ins[0]*W+5;o+=`<path d="M${x} ${stemTop}q8 8 6 18" fill="none" stroke="${ink}" stroke-width="1.6"/>`;if(r.sub===4)o+=`<path d="M${x} ${stemTop+6}q8 8 6 18" fill="none" stroke="${ink}" stroke-width="1.6"/>`;}
     a+=g;}
   for(let i=0;i<n;i++)o+=`<text x="${x0+i*W}" y="${h-4}" font-size="10" text-anchor="middle" fill="#7a6a5c" font-weight="700" font-family="sans-serif">${r.count[i]}</text>`;
-  svg.innerHTML=o;SCOLS=[...svg.querySelectorAll('.sc')];
+  svg.innerHTML=o;const cols=[...svg.querySelectorAll('.sc')];if(live){SCOLS=cols;drawFill();}else FCOLS=cols;
 }
 function setView(v){S.view=v;store('view',v);$('vGrid').classList.toggle('on',v!=='staff');$('vStaff').classList.toggle('on',v==='staff');$('staffwrap').style.display=v==='staff'?'':'none';}
 $('vGrid').onclick=()=>setView('grid');$('vStaff').onclick=()=>setView('staff');
+
+/* ---------- fills ---------- */
+const FILLS=['fSnare','fToms','fKS','fDbl','fStop'];
+function makeFill(r,base,idx){
+  const n=r.count.length,z=n/2,z0=n-z,P={};const gs=new Set();let a=0;r.groups.forEach(g=>{gs.add(a);a+=g;});
+  for(const k in base)P[k]=base[k].split('');
+  for(const k of ['kick','snare','tomH','tomL'])if(!P[k])P[k]=Array(n).fill('.');
+  for(const k in P){if(KIT.has(k)&&k!=='hat'||idx===4)for(let i=z0;i<n;i++)P[k][i]='.';}
+  if(P.hat)for(let i=z0;i<n;i++)P.hat[i]='.';
+  for(let i=z0;i<n;i++){const j=i-z0,last=i===n-1;
+    if(idx===0){P.snare[i]=gs.has(i)||last?'X':'x';if(j===0)P.kick[i]='X';}
+    if(idx===1){const k=j<z/3?'snare':j<2*z/3?'tomH':'tomL';P[k][i]=gs.has(i)||last?'X':'x';if(last)P.kick[i]='X';}
+    if(idx===2){if(j%2===0)P.kick[i]='x';else P.snare[i]='x';if(last){P.snare[i]='X';P.kick[i]='X';}}
+    if(idx===3){P.snare[i]=j<2?'o':last?'X':'r';if(last)P.kick[i]='X';if(j===0)P.kick[i]='x';}
+    if(idx===4){if(gs.has(i)||last){P.kick[i]='X';P.snare[i]='X';}}
+  }
+  const o={};for(const k in P){const v=P[k].join('');if(/[^.]/.test(v)||base[k]!==undefined)o[k]=v;}return o;
+}
+const fillPat=()=>makeFill(S.cur,S.pat,S.fillIdx);
+function isFill(l){return l>0&&((S.fill&&l%S.fillEvery===0)||S.fillAt===l);}
+function drawFill(){if(!$('fstaff'))return;
+  $('fills').innerHTML=FILLS.map((f,i)=>`<button class="chip${S.fillIdx===i?' on':''}" data-i="${i}">${i+1}. ${tr(f)}</button>`).join('');
+  $('fevery').innerHTML=[2,4,8].map(e=>`<button class="chip${S.fillEvery===e?' on':''}" data-e="${e}">${tr('every').replace('{n}',e)}</button>`).join('');
+  $('oFill').classList.toggle('on',!!S.fill);drawStaff($('fstaff'),fillPat(),false);}
 /* ---------- audio ---------- */
 let ctx=null,master=null,noise=null;
+function chain(c){const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=6;comp.ratio.value=12;comp.attack.value=.002;comp.release.value=.15;
+  const out=c.createGain();out.gain.value=1.1;comp.connect(out);out.connect(c.destination);const m=c.createGain();m.gain.value=.6;m.connect(comp);return m;}
 function ensureAudio(){
   if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
     ctx=new (window.AudioContext||window.webkitAudioContext)();
-    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;comp.connect(ctx.destination);
-    master=ctx.createGain();master.gain.value=.8;master.connect(comp);
+    master=chain(ctx);
     const len=ctx.sampleRate;noise=ctx.createBuffer(1,len,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
     const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0);}
   if(ctx.state!=='running')ctx.resume();
@@ -394,11 +442,60 @@ function hit(k,t,v,open){
   case 'naqus':{for(const f of[1180,1730,2610]){const g=env(t,.11*v,.0005,.22);osc('square',f,0,t,.25,g);}const g=env(t,.3*v,.0005,.03);nz(t,.04,g,'highpass',4000);break;}
   case 'tarija':{const g=env(t,.55*v,.001,.09);osc('sine',420,330,t,.1,g);const g2=env(t,.25*v,.001,.12);nz(t,.13,g2,'bandpass',2600,2);break;}
   case 'bendir':{const g=env(t,.9*v,.002,.3);osc('sine',95,62,t,.32,g);const g2=env(t,.3*v,.002,.22);nz(t,.24,g2,'bandpass',1700,1.5);break;}
+  case 'crash':{const g=env(t,.5*v,.002,1.4);nz(t,1.5,g,'highpass',4500);const g2=env(t,.2*v,.002,.9);nz(t,1,g2,'bandpass',7000,1.5);break;}
   case 'click':{const g=env(t,.45*v,.001,.04);osc('sine',open?1700:1150,0,t,.06,g);break;}
   }
 }
+
+/* ---------- play-along band ---------- */
+const SCALES={hijaz:[0,1,4,5,7,8,10],pent:[0,3,5,7,10],minor:[0,2,3,5,7,8,10],amz:[0,3,5,7,10]};
+const STYLE={b68:['hijaz','violin'],chaabi:['hijaz','violin'],chaabi4:['hijaz','violin'],aita:['hijaz','violin'],hit:['hijaz','violin'],
+ reggada:['hijaz','reed'],allaoui:['hijaz','reed'],aissawa:['hijaz','reed'],hmadcha:['hijaz','reed'],dakka:['hijaz','reed'],
+ gnawa:['pent','pluck','gnawa'],jedba:['pent','pluck','gnawa'],jilala:['pent','flute'],
+ ahidous:['amz','flute'],ahwach:['amz','flute'],rwais:['amz','ribab'],taktouka:['minor','violin'],
+ guedra:['pent','pluck'],sahraoui:['pent','pluck'],malhoun:['minor','pluck'],andalusi:['minor','violin']};
+const PROG={hijaz:[0,0,5,0],pent:[0,0,2,3],minor:[0,0,3,4],amz:[0,0,1,0]};
+function seedRng(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353);return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
+const ROOT=38; // D2
+function deg(sc,i){const L=sc.length,o=Math.floor(i/L);return sc[((i%L)+L)%L]+12*o;}
+function bandFor(l){ // returns {bass:{step:[midi,len]}, mel:{step:[midi,len]}}
+  const r=S.cur,n=r.count.length,st=STYLE[r.id]||['minor','violin'],sc=SCALES[st[0]],bass={},mel={};
+  const ch=PROG[st[0]][l%4];
+  if(st[2]==='gnawa'){const pos=[0,2,3,5,6,8,9,11],d=l%2?[0,0,2,0,1,0,3,2]:[0,0,2,0,1,0,4,3];pos.forEach((p,i)=>{if(p<n)bass[p]=[ROOT+deg(sc,d[i]),i%2?1:2];});}
+  else{const src=S.pat.kick||S.pat.tomL||S.pat.bendir||'';const hits=[];for(let i=0;i<n;i++)if(src[i]&&src[i]!=='.'&&src[i]!=='o')hits.push(i);
+    if(!hits.length)hits.push(0);
+    hits.forEach((p,i)=>{const nx=i+1<hits.length?hits[i+1]:n;const passing=i===hits.length-1&&hits.length>2;bass[p]=[ROOT+deg(sc,ch+(passing?(PROG[st[0]][(l+1)%4]>ch?-1:1):0)),Math.max(1,nx-p)];});}
+  // melody: 2-loop call and response, 2 phrases
+  const ph=Math.floor(l/2)%2,half=l%2,rnd=seedRng(r.id+ph);for(let i=0;i<half*97;i++)rnd();
+  const gs=[];let a=0;r.groups.forEach(g=>{gs.push(a);a+=g;});
+  const pos=[];gs.forEach((g,i)=>{pos.push(g);const len=r.groups[i];if(len>=3&&rnd()<.55)pos.push(g+(rnd()<.5?2:len-1));else if(len===2&&rnd()<.35)pos.push(g+1);});
+  pos.sort((x,y)=>x-y);let d=half?5:3+Math.floor(rnd()*3);
+  pos.forEach((p,i)=>{const nx=i+1<pos.length?pos[i+1]:n;const lastN=i===pos.length-1;
+    if(lastN)d=half?(rnd()<.5?0:sc.length):sc.length+(st[0]==='hijaz'?1:2);
+    else{d+=[-2,-1,-1,0,1,1,2][Math.floor(rnd()*7)];d=Math.max(0,Math.min(sc.length+3,d));}
+    if(!(i>0&&rnd()<.12))mel[p]=[ROOT+24+deg(sc,d+ch*0),nx-p];});
+  return {bass,mel,inst:st[1]};
+}
+function note(inst,m,t,dur,v){
+  const f=440*Math.pow(2,(m-69)/12);
+  if(inst==='bass'){const g=env(t,.55*v,.008,Math.min(.5,dur));const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(220,t+.25);lp.connect(g);
+    const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start(t);o.stop(t+dur+.6);
+    const o2=ctx.createOscillator();o2.type='sine';o2.frequency.value=f;const g2=env(t,.5*v,.005,Math.min(.6,dur));o2.connect(g2);o2.start(t);o2.stop(t+dur+.7);
+    const c=env(t,.18*v,.001,.03);nz(t,.04,c,'lowpass',1200);return;}
+  if(inst==='pluck'){const g=env(t,.32*v,.003,Math.min(.9,dur*1.2));const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(500,t+.4);lp.connect(g);
+    const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start(t);o.stop(t+dur+1);return;}
+  // sustained: violin / reed / ribab / flute
+  const g=ctx.createGain(),pk={violin:.16,reed:.12,ribab:.14,flute:.2}[inst]||.15,A={violin:.06,reed:.02,ribab:.04,flute:.05}[inst];
+  const end=t+Math.max(.12,dur*.92);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk*v,t+A);g.gain.setValueAtTime(pk*v*.85,Math.max(t+A,end-.06));g.gain.exponentialRampToValueAtTime(.0001,end+.08);g.connect(master);
+  const fl=ctx.createBiquadFilter();
+  if(inst==='violin'){fl.type='lowpass';fl.frequency.value=2600;}else if(inst==='reed'){fl.type='bandpass';fl.frequency.value=1500;fl.Q.value=1.2;}else if(inst==='ribab'){fl.type='bandpass';fl.frequency.value=1100;fl.Q.value=2.5;}else{fl.type='lowpass';fl.frequency.value=1800;}
+  fl.connect(g);const o=ctx.createOscillator();o.type=inst==='flute'?'triangle':inst==='reed'?'square':'sawtooth';o.frequency.setValueAtTime(f*(inst==='violin'?.985:1),t);o.frequency.linearRampToValueAtTime(f,t+.07);
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=inst==='flute'?4.5:5.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*(inst==='reed'?.006:.012),t+.25);lfo.connect(lg);lg.connect(o.frequency);
+  o.connect(fl);o.start(t);o.stop(end+.12);lfo.start(t);lfo.stop(end+.12);
+  if(inst==='flute'){const b=env(t,.05*v,.02,Math.max(.1,dur*.8));nz(t,dur,b,'bandpass',f*2,3);}
+}
 /* ---------- scheduler ---------- */
-let playing=false,timer=null,nextT=0,step=0,loopN=0,countLeft=0,upStart=70,wake=null;const Q=[];
+let BAND=null,playing=false,timer=null,nextT=0,step=0,loopN=0,countLeft=0,upStart=70,wake=null;const Q=[];
 function pulseDur(){return 60/(S.bpm*S.cur.sub);}
 function groupStarts(){const a=[];let x=0;S.cur.groups.forEach(g=>{a.push(x);x+=g;});return a;}
 function scheduleStep(t){
@@ -409,29 +506,28 @@ function scheduleStep(t){
     step++;if(step>=n){step=0;countLeft=0;loopN=1;Q.push({t:t+pulseDur(),loop:1});}
     return;
   }
-  const fillZone=S.fill&&loopN%4===0&&step>=n-(gs.length>2?r.groups[gs.length-1]+r.groups[gs.length-2]:r.groups[gs.length-1]);
-  for(const k of rows()){
+  const F=isFill(loopN),P=F?fillPat():S.pat;
+  if(step===0){BAND=bandFor(loopN);if(isFill(loopN-1)&&!S.you)hit('crash',t,.9,false);}
+  for(const k of ORDER){if(P[k]===undefined)continue;
     if(S.mute[k])continue;if(S.you&&KIT.has(k))continue;
-    if(fillZone&&KIT.has(k)&&k!=='kick')continue;
-    const ch=S.pat[k][step];if(!ch||ch==='.')continue;
-    if(fillZone&&k==='kick')continue;
+    const ch=P[k][step];if(!ch||ch==='.')continue;
     hit(k,t,ch==='X'?1:ch==='o'?.35:.7,ch==='O');if(ch==='r')hit(k,t+pulseDur()/2,.55,false);
   }
-  if(fillZone&&!S.you){const z=n-step;const len=(gs.length>2?r.groups[gs.length-1]+r.groups[gs.length-2]:r.groups[gs.length-1]);const pos=len-z;
-    const seq=['snare','snare','tomH','tomH','tomL','tomL','kick'];const k=seq[Math.min(seq.length-1,Math.floor(pos/len*seq.length))];hit(k,t,pos===len-1?1:.75,false);if(S.lvl===2&&pos<len-1)hit(k,t+pulseDur()/2,.55,false);
-    if(z===1)hit('kick',t,.9,false);}
+  if(BAND){const pd=pulseDur(),bv=S.bandVol;
+    if(S.bass&&BAND.bass[step])note('bass',BAND.bass[step][0],t,BAND.bass[step][1]*pd,bv);
+    if(S.mel&&BAND.mel[step]&&!(F&&step>=n/2))note(BAND.inst,BAND.mel[step][0],t,BAND.mel[step][1]*pd,bv);}
   if(S.click&&gs.includes(step))hit('click',t,.8,step===0);
-  Q.push({t,step});
+  Q.push({t,step,fill:F});
   step++;
   if(step>=n){step=0;loopN++;Q.push({t:t+pulseDur(),loop:loopN});
     if(S.up&&loopN%2===1&&loopN>1){const nb=Math.min(maxBpm(),S.bpm+3);if(nb!==S.bpm)Q.push({t:t+pulseDur(),bpm:nb});S.bpm=nb;}}
 }
 function tick(){while(nextT<ctx.currentTime+.12){scheduleStep(nextT);nextT+=pulseDur();}}
-function start(){ensureAudio();playing=true;step=0;loopN=S.count?0:1;countLeft=S.count?1:0;nextT=ctx.currentTime+.08;upStart=S.bpm;
+function start(){ensureAudio();playing=true;BAND=null;step=0;loopN=S.count?0:1;countLeft=S.count?1:0;nextT=ctx.currentTime+.08;upStart=S.bpm;
   timer=setInterval(tick,20);tick();$('play').textContent='■';loopLabel();
   try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});}catch(e){}requestAnimationFrame(draw);}
 function stop(){playing=false;clearInterval(timer);Q.length=0;$('play').textContent='▶';$('count').classList.remove('show');
-  CELLS.forEach(c=>c.forEach(x=>x.classList.remove('ph')));CNTS.forEach(x=>x.classList.remove('ph'));SCOLS.forEach(c=>c.setAttribute('opacity','0'));document.querySelectorAll('.beats b').forEach(b=>b.classList.remove('on'));
+  CELLS.forEach(c=>c.forEach(x=>x.classList.remove('ph')));CNTS.forEach(x=>x.classList.remove('ph'));SCOLS.forEach(c=>c.setAttribute('opacity','0'));FCOLS.forEach(c=>c.setAttribute('opacity','0'));document.querySelectorAll('.beats b').forEach(b=>b.classList.remove('on'));
   if(wake){wake.release().catch(()=>{});wake=null;}}
 $('play').onclick=()=>playing?stop():start();
 let lastStep=-1;
@@ -444,14 +540,14 @@ function draw(){
     if(e.bpm)setBpm(e.bpm);
     if(e.step!==undefined&&!e.count){
       if(lastStep>=0&&CELLS[lastStep]){CELLS[lastStep].forEach(x=>x.classList.remove('ph'));CNTS[lastStep]&&CNTS[lastStep].classList.remove('ph');}
-      CELLS[e.step]&&CELLS[e.step].forEach(x=>x.classList.add('ph'));CNTS[e.step]&&CNTS[e.step].classList.add('ph');lastStep=e.step;SCOLS.forEach((c,j)=>c.setAttribute('opacity',j===e.step?'.35':'0'));
+      CELLS[e.step]&&CELLS[e.step].forEach(x=>x.classList.add('ph'));CNTS[e.step]&&CNTS[e.step].classList.add('ph');lastStep=e.step;SCOLS.forEach((c,j)=>c.setAttribute('opacity',!e.fill&&j===e.step?'.35':'0'));FCOLS.forEach((c,j)=>c.setAttribute('opacity',e.fill&&j===e.step?'.35':'0'));
       if(groupStarts().includes(e.step))document.querySelectorAll('.beats b').forEach(b=>b.classList.toggle('on',+b.dataset.p===e.step));
     }}
   requestAnimationFrame(draw);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing&&navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});});
 /* ---------- init ---------- */
-S.lvl=[0,1,2].includes(load('lvl'))?load('lvl'):1;S.click=load('o-click')??true;S.count=load('o-count')??true;S.fill=!!load('o-fill');S.you=!!load('o-you');
+S.lvl=[0,1,2].includes(load('lvl'))?load('lvl'):1;S.fillIdx=load('fillIdx')??1;S.fillEvery=load('fillEvery')??4;S.bass=load('o-bass')??true;S.mel=load('o-mel')??true;S.bandVol=load('bvol')??.8;$('bvol').value=S.bandVol;S.click=load('o-click')??true;S.count=load('o-count')??true;S.fill=!!load('o-fill');S.you=!!load('o-you');
 {let l=load('lang');if(!l){const n=(navigator.language||'en').toLowerCase();l=n.startsWith('fr')?'fr':n.startsWith('ar')?'ary':n.startsWith('es')?'es':n.startsWith('pl')?'pl':'en';}
  const c=R.find(r=>r.id===load('cur'))||R[0];setView(load('view')||'staff');S.cur=c;S.pat=patOf(c);setLang(l);pick(c);}
 </script>
